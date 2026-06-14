@@ -1,69 +1,120 @@
 import React from 'react';
-import { FaHtml5, FaCss3Alt, FaReact, FaBootstrap, FaNodeJs, FaPython, FaPhp } from 'react-icons/fa';
-import { IoLogoJavascript } from 'react-icons/io';
-import { SiTailwindcss, SiExpress, SiDjango, SiFlask, SiMysql, SiMongodb, SiFirebase, SiPostgresql } from 'react-icons/si';
-import { BiBrain } from 'react-icons/bi';
-import { BsCpu, BsEye } from 'react-icons/bs';
+import { motion } from 'framer-motion';
+import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
+import { SiTailwindcss, SiDjango, SiPostgresql, SiMongodb, SiTensorflow, SiPytorch, SiOpencv, SiOpenai } from 'react-icons/si';
+import { BiBrain, BiGitBranch, BiCloud } from 'react-icons/bi';
+import { BsCpu } from 'react-icons/bs';
 
-const skills = [
-  { name: "Deep Learning", icon: <BiBrain />, color: "bg-purple-600" },
-  { name: "Machine Learning", icon: <BsCpu />, color: "bg-blue-600" },
-  { name: "Computer Vision", icon: <BsEye />, color: "bg-violet-600" },
-  { name: "HTML", icon: <FaHtml5 />, color: "bg-orange-500" },
-  { name: "CSS", icon: <FaCss3Alt />, color: "bg-blue-500" },
-  { name: "JavaScript", icon: <IoLogoJavascript />, color: "bg-yellow-500" },
-  { name: "React", icon: <FaReact />, color: "bg-cyan-500" },
-  { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "bg-cyan-600" },
-  { name: "Bootstrap", icon: <FaBootstrap />, color: "bg-purple-700" },
-  { name: "Node.js", icon: <FaNodeJs />, color: "bg-green-600" },
-  { name: "Express.js", icon: <SiExpress />, color: "bg-gray-600" },
-  { name: "Python", icon: <FaPython />, color: "bg-blue-400" },
-  { name: "Django", icon: <SiDjango />, color: "bg-green-800" },
-  { name: "Flask", icon: <SiFlask />, color: "bg-gray-700" },
-  { name: "PHP", icon: <FaPhp />, color: "bg-indigo-600" },
-  { name: "PostgreSQL", icon: <SiPostgresql />, color: "bg-blue-700" },
-  { name: "MySQL", icon: <SiMysql />, color: "bg-blue-500" },
-  { name: "MongoDB", icon: <SiMongodb />, color: "bg-green-500" },
-  { name: "Firebase", icon: <SiFirebase />, color: "bg-yellow-600" },
+const skillCategories = [
+  {
+    title: "AI / Machine Learning",
+    color: "text-purple-400",
+    glow: "shadow-[0_0_30px_rgba(168,85,247,0.4)] border-purple-500/30",
+    line: "from-purple-500/50",
+    skills: [
+      { name: "TensorFlow / PyTorch", icon: <SiTensorflow />, descriptor: "Deep Learning Models" },
+      { name: "OpenCV", icon: <SiOpencv />, descriptor: "Computer Vision Pipelines" },
+      { name: "Convolutional Neural Networks", icon: <BiBrain />, descriptor: "Image Classification" },
+      { name: "LLM / GenAI Integration", icon: <SiOpenai />, descriptor: "OpenAI & Replicate APIs" },
+    ]
+  },
+  {
+    title: "Full Stack Development",
+    color: "text-blue-400",
+    glow: "shadow-[0_0_30px_rgba(59,130,246,0.4)] border-blue-500/30",
+    line: "from-blue-500/50",
+    skills: [
+      { name: "Python & Django", icon: <SiDjango />, descriptor: "Robust Backend Architecture" },
+      { name: "React.js", icon: <FaReact />, descriptor: "Dynamic Frontend UIs" },
+      { name: "REST APIs", icon: <BsCpu />, descriptor: "Scalable Microservices" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, descriptor: "Responsive Interface Design" },
+    ]
+  },
+  {
+    title: "Data & Deployment",
+    color: "text-emerald-400",
+    glow: "shadow-[0_0_30px_rgba(52,211,153,0.4)] border-emerald-500/30",
+    line: "from-emerald-500/50",
+    skills: [
+      { name: "PostgreSQL", icon: <SiPostgresql />, descriptor: "Relational Database Design" },
+      { name: "MongoDB", icon: <SiMongodb />, descriptor: "NoSQL Data Modeling" },
+      { name: "Git & Version Control", icon: <BiGitBranch />, descriptor: "Collaborative Workflows" },
+      { name: "Cloud Deployment", icon: <BiCloud />, descriptor: "Production Infrastructure" },
+    ]
+  }
 ];
 
 export const Skills = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 15 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 250, damping: 20 } }
+  };
+
   return (
-    <section id="skills" className="py-20 relative bg-primary">
-        {/* Background gradient */}
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-primary/50 to-primary/80 z-0"></div>
+    <section id="skills" className="py-12 relative overflow-hidden bg-primary/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-              Skills & Technologies
-            </span>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-10"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold mb-3 font-display">
+            Technical <span className="text-gradient">Arsenal</span>
           </h2>
-          <p className="text-gray-400 text-lg">
-            A comprehensive toolkit for building modern, scalable applications
+          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full mt-2"></div>
+          <p className="text-gray-400 text-base mt-4 font-light max-w-2xl mx-auto">
+            A comprehensive toolkit for building modern, scalable applications and intelligent systems.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {skills.map((skill, index) => (
-            <div 
-              key={index}
-              className={`${skill.color} p-4 rounded-xl flex flex-col items-center justify-center w-32 h-32 hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-2xl cursor-pointer`}
-            >
-              <div className="text-4xl text-white mb-2">
-                {skill.icon}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="space-y-8"
+        >
+          {skillCategories.map((category, idx) => (
+            <motion.div key={idx} variants={itemVariants} className="relative">
+              <h3 className={`text-xl font-display font-semibold mb-4 text-center md:text-left ${category.color} tracking-wide flex items-center justify-center md:justify-start gap-3`}>
+                {category.title}
+                <div className={`h-px bg-gradient-to-r ${category.line} to-transparent flex-grow max-w-xs hidden md:block`}></div>
+              </h3>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {category.skills.map((skill, sIdx) => (
+                  <motion.div 
+                    key={sIdx}
+                    whileHover={{ scale: 1.03, y: -3 }}
+                    className={`glass-panel p-4 rounded-xl flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-white/10 border border-white/5 hover:${category.glow} group`}
+                  >
+                    <div className={`text-3xl mb-3 ${category.color} transition-transform duration-300 group-hover:scale-115 drop-shadow-md`}>
+                      {skill.icon}
+                    </div>
+                    <span className="text-gray-200 font-semibold text-sm font-display tracking-wide mb-1">
+                      {skill.name}
+                    </span>
+                    <span className="text-gray-500 font-light text-xs">
+                      {skill.descriptor}
+                    </span>
+                  </motion.div>
+                ))}
               </div>
-              <span className="text-white font-medium text-xs text-center">{skill.name}</span>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="text-center mt-12">
-            <p className="text-gray-500 text-sm flex items-center justify-center gap-2">
-                And continuously learning more... <span className="animate-bounce">🚀</span>
-            </p>
-        </div>
       </div>
     </section>
   );
